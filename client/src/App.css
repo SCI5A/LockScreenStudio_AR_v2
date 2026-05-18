@@ -1,0 +1,489 @@
+/* App Container */
+.app-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container.dark {
+  background: #0f0f0f;
+  color: #ffffff;
+}
+
+.app-container.light {
+  background: #f5f5f5;
+  color: #000000;
+}
+
+/* Main Layout */
+.app-layout {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* Preview Section */
+.preview-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.app-container.dark .preview-section {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.app-container.light .preview-section {
+  background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+}
+
+/* Background */
+.preview-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.background-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.background-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(45deg, rgba(100, 100, 100, 0.1) 25%, transparent 25%, transparent 75%, rgba(100, 100, 100, 0.1) 75%, rgba(100, 100, 100, 0.1)),
+    linear-gradient(45deg, rgba(100, 100, 100, 0.1) 25%, transparent 25%, transparent 75%, rgba(100, 100, 100, 0.1) 75%, rgba(100, 100, 100, 0.1));
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.placeholder-text {
+  font-size: 18px;
+  opacity: 0.5;
+  font-weight: 500;
+}
+
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* iPhone Frame */
+.iphone-frame {
+  position: relative;
+  z-index: 10;
+  width: 340px;
+  height: 680px;
+  background: #000;
+  border-radius: 50px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 100px rgba(0, 212, 170, 0.15);
+  overflow: hidden;
+  border: 8px solid #1a1a1a;
+}
+
+.iphone-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 28px;
+  background: #000;
+  border-radius: 0 0 20px 20px;
+  z-index: 20;
+}
+
+/* Lock Screen Content */
+.lockscreen-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 20px 30px;
+  position: relative;
+  z-index: 5;
+}
+
+.time-display {
+  text-align: center;
+  color: white;
+  animation: slideIn 0.6s ease-out;
+}
+
+.time-value {
+  font-size: 72px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  line-height: 1;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.date-display {
+  font-size: 16px;
+  margin-top: 12px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.hijri-date {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+/* Notifications Container */
+.notifications-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-height: 280px;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 12px;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+}
+
+.notification-app {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  opacity: 0.7;
+  color: white;
+}
+
+.notification-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: white;
+}
+
+.notification-message {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Home Indicator */
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+}
+
+/* Control Panel */
+.control-panel {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: calc(100vh - 40px);
+}
+
+.app-container.dark .control-panel {
+  background: rgba(30, 30, 30, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-container.light .control-panel {
+  background: rgba(240, 240, 240, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.theme-toggle {
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Tabs */
+.panel-tabs {
+  width: 100%;
+}
+
+.tab-content {
+  padding: 16px 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Panel Actions */
+.panel-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* Scrollbar Styling */
+.control-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-container.dark .control-panel::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app-container.light .control-panel::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.app-container.dark .control-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.app-container.light .control-panel::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.app-container.dark .control-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.app-container.light .control-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .app-layout {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .preview-section {
+    flex: 0 1 auto;
+    height: 500px;
+  }
+
+  .control-panel {
+    width: 100%;
+    max-height: 300px;
+  }
+
+  .iphone-frame {
+    width: 280px;
+    height: 560px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .preview-section {
+    height: 400px;
+  }
+
+  .iphone-frame {
+    width: 240px;
+    height: 480px;
+    border-radius: 40px;
+  }
+
+  .time-value {
+    font-size: 48px;
+  }
+
+  .control-panel {
+    max-height: 250px;
+    padding: 12px;
+  }
+}
+
+/* Input and Form Styling */
+input[type="file"],
+input[type="time"],
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.app-container.dark input[type="file"],
+.app-container.dark input[type="time"],
+.app-container.dark textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.app-container.light input[type="file"],
+.app-container.light input[type="time"],
+.app-container.light textarea {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #000000;
+}
+
+input[type="file"]:focus,
+input[type="time"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #00d4aa;
+  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+}
+
+/* Card Styling */
+.card {
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.app-container.dark .card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.app-container.light .card {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Button Styling */
+button {
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Muted Background */
+.bg-muted {
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.app-container.dark .bg-muted {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.app-container.light .bg-muted {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Text Colors */
+.text-muted-foreground {
+  opacity: 0.7;
+}
+
+.app-container.dark .text-muted-foreground {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.app-container.light .text-muted-foreground {
+  color: rgba(0, 0, 0, 0.7);
+}
